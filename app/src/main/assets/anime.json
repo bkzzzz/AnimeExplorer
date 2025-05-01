@@ -1,0 +1,32 @@
+[
+  {
+    "mal_id": 1,
+    "title": "Cowboy Bebop",
+    "synopsis": "In the year 2071, humanity has colonized the solar system and eradicated almost all war and famine. On Mars, bounty hunters known as \"Cowboys\" chase down criminals. One such pair, Spike Spiegel and Jet Black, crew the spaceship Bebop. Through a series of episodic encounters—ranging from gang wars to long-buried betrayals—they confront their own haunted pasts and the question of what it really means to be free.",
+    "images": {
+      "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/4/19644.jpg"
+      }
+    }
+  },
+  {
+    "mal_id": 20,
+    "title": "Naruto",
+    "synopsis": "Moments prior to Naruto Uzumaki's birth, a fearsome Nine-Tailed Demon Fox attacked the Hidden Leaf Village, causing massive destruction. To save the village, the Fourth Hokage sealed the Fox within the newborn Naruto, who grew up an orphan, shunned and ostracized. As he trains to become the greatest ninja and earn the village’s respect, Naruto forges bonds, uncovers dark conspiracies, and discovers the true meaning of friendship and sacrifice.",
+    "images": {
+      "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+      }
+    }
+  },
+  {
+    "mal_id": 17074,
+    "title": "One Punch Man",
+    "synopsis": "Saitama is a hero who can defeat any opponent with a single punch—but this extraordinary power has left him bored and devoid of challenge. Frustrated by his own invincibility, he joins the Hero Association and encounters a parade of monstrous threats, each more bizarre than the last. As he searches for a worthy adversary, Saitama grapples with the true cost of limitless strength and what it means to be a hero in a world that no longer awes him.",
+    "images": {
+      "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/12/76049.jpg"
+      }
+    }
+  }
+]
