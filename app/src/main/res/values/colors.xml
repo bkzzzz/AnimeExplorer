@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#FF6F00</color>
-    <color name="colorOnPrimary">#FFFFFFFF</color>
-    <color name="colorSecondary">#3E2723</color>
-    <color name="colorOnSecondary">#FFFFFFFF</color>
-    <color name="colorBackground">#FFF3E0</color>
-    <color name="colorOnBackground">#FF000000</color>
-    <color name="colorSurface">#FFFFFFFF</color>
-    <color name="colorOnSurface">#FF000000</color>
+    <color name="colorPrimary">#FF6F11</color>
+    <color name="colorOnPrimary">#FFFFFFF1</color>
+    <color name="colorSecondary">#3E2721</color>
+    <color name="colorOnSecondary">#FFFFFFF1</color>
+    <color name="colorBackground">#FFF3E1</color>
+    <color name="colorOnBackground">#FF000001</color>
+    <color name="colorSurface">#FFFFFFF1</color>
+    <color name="colorOnSurface">#FF000001</color>
 </resources>

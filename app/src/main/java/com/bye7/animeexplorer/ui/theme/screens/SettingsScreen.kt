@@ -22,9 +22,10 @@ import com.bye7.animeexplorer.ui.theme.viewmodel.SettingsViewModelFactory
 @Composable
 fun SettingsScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val vm: SettingsViewModel = viewModel(factory = SettingsViewModelFactory(context))
-    val state by vm.uiState.collectAsState()
-    var expanded by remember { mutableStateOf(false) }
+    val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModelFactory(context))
+    val state by viewModel.uiState.collectAsState()
+    var dropdownExpanded by remember { mutableStateOf(false) }
+    var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -32,7 +33,7 @@ fun SettingsScreen(navController: NavHostController) {
                 title = { Text("Settings") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, null)
+                        Icon(Icons.Default.ArrowBack, contentDescription = null)
                     }
                 }
             )
@@ -45,26 +46,26 @@ fun SettingsScreen(navController: NavHostController) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Dark theme switch
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dark Theme")
                 Spacer(Modifier.weight(1f))
-                Switch(state.darkTheme, vm::setDarkTheme)
+                Switch(checked = state.darkTheme, onCheckedChange = viewModel::setDarkTheme)
             }
 
-            // Font-size radio buttons
             Text("Font Size")
             Row {
                 listOf("Small", "Medium", "Large").forEach { size ->
-                    RadioButton(state.fontSize == size, onClick = { vm.setFontSize(size) })
+                    RadioButton(
+                        selected = state.fontSize == size,
+                        onClick = { viewModel.setFontSize(size) }
+                    )
                     Text(size, Modifier.padding(end = 8.dp))
                 }
             }
 
-            // Exposed dropdown
             ExposedDropdownMenuBox(
-                expanded = expanded,
-                onExpandedChange = { expanded = !expanded }
+                expanded = dropdownExpanded,
+                onExpandedChange = { dropdownExpanded = !dropdownExpanded }
             ) {
                 TextField(
                     value = state.fontSize,
@@ -72,42 +73,70 @@ fun SettingsScreen(navController: NavHostController) {
                     readOnly = true,
                     label = { Text("Font Size Picker") },
                     trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded)
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded)
                     },
-                    modifier = Modifier
-                        .menuAnchor()   // ← this call requires material3 ≥1.3.2
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     colors = ExposedDropdownMenuDefaults.textFieldColors()
                 )
                 ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
+                    expanded = dropdownExpanded,
+                    onDismissRequest = { dropdownExpanded = false }
                 ) {
                     listOf("Small", "Medium", "Large").forEach { option ->
                         DropdownMenuItem(
                             text = { Text(option) },
                             onClick = {
-                                vm.setFontSize(option)
-                                expanded = false
+                                viewModel.setFontSize(option)
+                                dropdownExpanded = false
                             }
                         )
                     }
                 }
             }
 
-            // From-file switch
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("From File")
                 Spacer(Modifier.weight(1f))
-                Switch(state.fromFile, vm::setFromFile)
+                Switch(checked = state.fromFile, onCheckedChange = viewModel::setFromFile)
+            }
+
+            Button(
+                onClick = { showDialog = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Open Options Dialog")
+            }
+
+            if (showDialog) {
+                AlertDialog(
+                    onDismissRequest = { showDialog = false },
+                    title = { Text("Select Action") },
+                    text = { Text("Choose an option below:") },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            viewModel.setDarkTheme(!state.darkTheme)
+                            showDialog = false
+                        }) {
+                            Text(if (state.darkTheme) "Disable Dark Theme" else "Enable Dark Theme")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = {
+                            viewModel.setFromFile(!state.fromFile)
+                            showDialog = false
+                        }) {
+                            Text(if (state.fromFile) "Disable From File" else "Enable From File")
+                        }
+                    }
+                )
             }
         }
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
-fun PreviewSettings() {
+fun SettingsScreenPreview() {
     AnimeExplorerTheme {
         SettingsScreen(rememberNavController())
     }
