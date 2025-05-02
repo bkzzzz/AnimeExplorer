@@ -9,14 +9,14 @@ import retrofit2.http.Query
 interface JikanService {
     @GET("anime")
     suspend fun getAnimeList(
-        @Query("q") query: String? = null,
-        @Query("page") page: Int = 1,
-        @Query("lang") lang: String? = null
+        @Query("q")    query: String? = null,
+        @Query("page") page:  Int     = 1,
+        @Query("lang") lang:  String
     ): AnimeListResponse
 
     @GET("anime/{id}")
     suspend fun getAnimeDetail(
-        @Path("id") id: Int,
-        @Query("lang") lang: String? = null
+        @Path("id")   id:   Int,
+        @Query("lang") lang: String
     ): AnimeDetailResponse
 }

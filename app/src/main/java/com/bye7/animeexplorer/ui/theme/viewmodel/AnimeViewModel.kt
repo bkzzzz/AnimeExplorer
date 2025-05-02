@@ -41,5 +41,4 @@ class AnimeViewModel(context: Context) : ViewModel() {
             throw IllegalArgumentException("Unknown ViewModel class")
         }
     }
-
 }

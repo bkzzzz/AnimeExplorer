@@ -30,4 +30,7 @@
     <string name="version_label">Version: %1$s (%2$s)</string>
     <string name="sdk_label">Android SDK: %1$s</string>
     <string name="build_type_label">Build Type: %1$s</string>
+
+    <string name="search">Search</string>
+    <string name="clear">Clear</string>
 </resources>

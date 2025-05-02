@@ -27,14 +27,14 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary      = Color(0xFFFF6F00),
-    onPrimary    = Color(0xFFFFFFFF),
-    secondary    = Color(0xFF3E2723),
-    onSecondary  = Color(0xFFFFFFFF),
-    background   = Color(0xFFFFF3E0),
-    onBackground = Color(0xFF000000),
-    surface       = Color(0xFFFFFFFF),
-    onSurface     = Color(0xFF000000)
+    primary      = Color(0xFFFF6F01),
+    onPrimary    = Color(0xFFFFFFF1),
+    secondary    = Color(0xFF3E2721),
+    onSecondary  = Color(0xFFFFFFF1),
+    background   = Color(0xFFFFF3E1),
+    onBackground = Color(0xFF000001),
+    surface       = Color(0xFFFFFFF1),
+    onSurface     = Color(0xFF000001)
 )
 
 @Composable

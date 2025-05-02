@@ -11,7 +11,10 @@ import com.bye7.animeexplorer.ui.theme.screens.*
 
 @Composable
 fun AppNavHost(navController: NavHostController = rememberNavController()) {
-    NavHost(navController, startDestination = "home") {
+    NavHost(navController, startDestination = "landing") {
+        composable("landing") {
+            HomeLandingScreen(navController)
+        }
         composable("home") {
             HomeScreen(navController)
         }

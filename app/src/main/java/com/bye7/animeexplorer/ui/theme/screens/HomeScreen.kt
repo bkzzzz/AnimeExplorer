@@ -1,11 +1,10 @@
 package com.bye7.animeexplorer.ui.theme.screens
-//animation included
+
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.clickable
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -32,6 +32,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.bye7.animeexplorer.R
 import com.bye7.animeexplorer.ui.theme.viewmodel.*
+import androidx.compose.animation.core.Spring.DampingRatioNoBouncy
+import androidx.compose.animation.core.Spring
 
 @Composable
 fun Modifier.pressScale(
@@ -48,90 +50,103 @@ fun Modifier.pressScale(
         .clickable(interactionSource = interactionSource, indication = null) {}
 }
 
-@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 fun HomeScreen(navController: NavHostController) {
-    val context = LocalContext.current
+    val context    = LocalContext.current
     val settingsVm: SettingsViewModel = viewModel(factory = SettingsViewModelFactory(context))
-    val settings by settingsVm.uiState.collectAsState()
-    val animeVm: AnimeViewModel = viewModel(factory = AnimeViewModelFactory(context))
+    val settings   by settingsVm.uiState.collectAsState()
+    val animeVm: AnimeViewModel       = viewModel(factory = AnimeViewModelFactory(context))
+    var query by remember { mutableStateOf("") }
 
     LaunchedEffect(settings.fromFile) {
         animeVm.loadList(fromFile = settings.fromFile)
     }
-    val items by animeVm.list.collectAsState()
+    val allItems by animeVm.list.collectAsState()
+    val items = remember(allItems, query) {
+        if (query.isBlank()) allItems else allItems.filter {
+            it.title.contains(query, ignoreCase = true)
+        }
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.home)) },
                 actions = {
-                    val settingsSource = remember { MutableInteractionSource() }
+                    val sSource = remember { MutableInteractionSource() }
                     IconButton(
                         onClick = { navController.navigate("settings") },
-                        modifier = Modifier.pressScale(settingsSource),
-                        interactionSource = settingsSource
+                        modifier = Modifier.pressScale(sSource),
+                        interactionSource = sSource
                     ) {
-                        Icon(
-                            Icons.Default.Settings,
-                            contentDescription = stringResource(R.string.settings)
-                        )
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings))
                     }
-                    val infoSource = remember { MutableInteractionSource() }
+                    val iSource = remember { MutableInteractionSource() }
                     IconButton(
                         onClick = { navController.navigate("info") },
-                        modifier = Modifier.pressScale(infoSource),
-                        interactionSource = infoSource
+                        modifier = Modifier.pressScale(iSource),
+                        interactionSource = iSource
                     ) {
-                        Icon(
-                            Icons.Default.Info,
-                            contentDescription = stringResource(R.string.info)
-                        )
+                        Icon(Icons.Default.Info, contentDescription = stringResource(R.string.info))
                     }
                 }
             )
         }
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            items(items) { item ->
-                var visible by remember { mutableStateOf(false) }
-                LaunchedEffect(Unit) { visible = true }
-                AnimatedVisibility(
-                    visible = visible,
-                    enter = fadeIn(animationSpec = tween(1000))
-                ) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable { navController.navigate("detail/${item.mal_id}") }
-                            .padding(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AsyncImage(
-                            model = ImageRequest.Builder(LocalContext.current)
-                                .data(item.images.jpg.image_url)
-                                .crossfade(1000)
-                                .build(),
-                            contentDescription = item.title,
-                            modifier = Modifier.size(64.dp)
-                        )
-                        Column(
-                            Modifier
-                                .weight(1f)
-                                .padding(start = 8.dp)
+        Column(Modifier.fillMaxSize().padding(innerPadding)) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                label = { Text(stringResource(R.string.search)) },
+                singleLine = true,
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        val cSource = remember { MutableInteractionSource() }
+                        IconButton(
+                            onClick = { query = "" },
+                            modifier = Modifier.pressScale(cSource),
+                            interactionSource = cSource
                         ) {
-                            Text(item.title, style = MaterialTheme.typography.titleMedium)
-                            item.synopsis?.let { full ->
-                                Text(
-                                    full,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.clear))
+                        }
+                    }
+                }
+            )
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(items) { item ->
+                    var visible by remember { mutableStateOf(false) }
+                    LaunchedEffect(Unit) { visible = true }
+                    AnimatedVisibility(visible = visible, enter = fadeIn(tween(500))) {
+                        val rSource = remember { MutableInteractionSource() }
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .pressScale(rSource)
+                                .padding(8.dp)
+                                .clickable { navController.navigate("detail/${item.mal_id}") },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            AsyncImage(
+                                model = ImageRequest.Builder(context)
+                                    .data(item.images.jpg.image_url)
+                                    .crossfade(500)
+                                    .build(),
+                                contentDescription = item.title,
+                                modifier = Modifier.size(64.dp)
+                            )
+                            Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                                Text(item.title, style = MaterialTheme.typography.titleMedium)
+                                //item.synopsis?.let {
+                                  //  Text(
+                                    //    it,
+                                      //  style = MaterialTheme.typography.bodySmall,
+                                        //maxLines = 2,
+                                        //overflow = TextOverflow.Ellipsis
+//                                }
                             }
                         }
                     }
