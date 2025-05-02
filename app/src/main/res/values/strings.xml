@@ -3,9 +3,16 @@
     <string name="home">Home</string>
     <string name="settings">Settings</string>
     <string name="info">Info</string>
+    <string name="about">About</string>
+    <string name="back">Back</string>
+
     <string name="dark_theme">Dark Theme</string>
     <string name="font_size">Font Size</string>
+    <string name="small">Small</string>
+    <string name="medium">Medium</string>
+    <string name="large">Large</string>
     <string name="from_file">From File</string>
+
     <string name="open_options_dialog">Open Options Dialog</string>
     <string name="select_action">Select Action</string>
     <string name="choose_option">Choose an option below:</string>
@@ -13,15 +20,14 @@
     <string name="disable_dark_theme">Disable Dark Theme</string>
     <string name="enable_from_file">Enable From File</string>
     <string name="disable_from_file">Disable From File</string>
-    <string name="small">Small</string>
-    <string name="medium">Medium</string>
-    <string name="large">Large</string>
+
     <string name="loading">Loading…</string>
-    <string name="about">About</string>
-    <string name="back">Back</string>
-    <string name="package_label">Package: %1$s</string>
-    <string name="version_label">Version: %1$s (%2$s)</string>
-    <string name="build_time_label">Build time: %1$s</string>
     <string name="no_title">[No Title]</string>
     <string name="no_synopsis">[No Synopsis Available]</string>
+
+    <string name="app_name_label">App Name: %1$s</string>
+    <string name="package_label">Package: %1$s</string>
+    <string name="version_label">Version: %1$s (%2$s)</string>
+    <string name="sdk_label">Android SDK: %1$s</string>
+    <string name="build_type_label">Build Type: %1$s</string>
 </resources>

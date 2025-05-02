@@ -3,9 +3,16 @@
     <string name="home">Inicio</string>
     <string name="settings">Configuración</string>
     <string name="info">Información</string>
+    <string name="about">Acerca de</string>
+    <string name="back">Atrás</string>
+
     <string name="dark_theme">Tema Oscuro</string>
     <string name="font_size">Tamaño de Fuente</string>
+    <string name="small">Pequeña</string>
+    <string name="medium">Mediana</string>
+    <string name="large">Grande</string>
     <string name="from_file">Desde Archivo</string>
+
     <string name="open_options_dialog">Abrir Opciones</string>
     <string name="select_action">Seleccionar Acción</string>
     <string name="choose_option">Elige una opción:</string>
@@ -13,15 +20,14 @@
     <string name="disable_dark_theme">Desactivar Tema Oscuro</string>
     <string name="enable_from_file">Activar Desde Archivo</string>
     <string name="disable_from_file">Desactivar Desde Archivo</string>
-    <string name="small">Pequeña</string>
-    <string name="medium">Mediana</string>
-    <string name="large">Grande</string>
+
     <string name="loading">Cargando…</string>
     <string name="no_title">[Sin Título]</string>
     <string name="no_synopsis">[Sin Sinopsis Disponible]</string>
-    <string name="about">Acerca de</string>
-    <string name="back">Atrás</string>
+
+    <string name="app_name_label">Nombre de la App: %1$s</string>
     <string name="package_label">Paquete: %1$s</string>
     <string name="version_label">Versión: %1$s (%2$s)</string>
-    <string name="build_time_label">Hora de compilación: %1$s</string>
+    <string name="sdk_label">SDK Android: %1$s</string>
+    <string name="build_type_label">Tipo de Compilación: %1$s</string>
 </resources>
