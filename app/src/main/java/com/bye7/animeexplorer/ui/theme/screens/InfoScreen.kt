@@ -1,34 +1,30 @@
 package com.bye7.animeexplorer.ui.theme.screens
 
 import android.os.Build
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.bye7.animeexplorer.R
 import com.bye7.animeexplorer.ui.theme.AnimeExplorerTheme
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InfoScreen(navController: NavHostController) {
     val context = LocalContext.current
     val pkg = context.packageName
     val info = context.packageManager.getPackageInfo(pkg, 0)
-    val version = info.versionName
+    val version = info.versionName.orEmpty()
     val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         info.longVersionCode.toString()
     } else {
@@ -36,16 +32,21 @@ fun InfoScreen(navController: NavHostController) {
         info.versionCode.toString()
     }
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("About") },
-            navigationIcon = {
-                IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = null)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.about)) },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
+                    }
                 }
-            }
-        )
-    }) { innerPadding ->
+            )
+        }
+    ) { innerPadding ->
         Column(
             Modifier
                 .fillMaxSize()
@@ -58,9 +59,18 @@ fun InfoScreen(navController: NavHostController) {
                 contentDescription = null,
                 modifier = Modifier.size(64.dp)
             )
-            Text("Package: $pkg", style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
-            Text("Version: $version ($code)", style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
-            Text("Build time: 2025/4/30", style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
+            Text(
+                text = stringResource(R.string.package_label, pkg),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Text(
+                text = stringResource(R.string.version_label, version, code),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Text(
+                text = stringResource(R.string.build_time_label, "2025/4/30"),
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
     }
 }

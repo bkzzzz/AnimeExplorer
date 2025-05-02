@@ -6,6 +6,7 @@ import com.bye7.animeexplorer.data.model.AnimeSummary
 import com.bye7.animeexplorer.data.remote.NetworkModule
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import java.util.Locale
 
 class AnimeRepository(private val context: Context) {
     private val service = NetworkModule.jikanService
@@ -21,9 +22,19 @@ class AnimeRepository(private val context: Context) {
             }
     }
 
+    private fun currentLang(): String =
+        Locale.getDefault().language // e.g. "en", "es"
+
     suspend fun fetchList(query: String? = null, fromFile: Boolean = false): List<AnimeSummary> {
-        return if (fromFile) localList
-        else service.getAnimeList(query, 1).data
+        return if (fromFile) {
+            localList
+        } else {
+            service.getAnimeList(
+                query = query,
+                page = 1,
+                lang = currentLang()
+            ).data
+        }
     }
 
     suspend fun fetchDetail(id: Int, fromFile: Boolean = false): AnimeDetail {
@@ -41,7 +52,10 @@ class AnimeRepository(private val context: Context) {
                 image_url = s.images.jpg.image_url
             )
         } else {
-            service.getAnimeDetail(id).data
+            service.getAnimeDetail(
+                id = id,
+                lang = currentLang()
+            ).data
         }
     }
 }

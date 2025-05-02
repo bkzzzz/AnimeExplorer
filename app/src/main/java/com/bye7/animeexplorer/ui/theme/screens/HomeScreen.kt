@@ -1,6 +1,16 @@
 package com.bye7.animeexplorer.ui.theme.screens
 
+import android.content.Context
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,26 +21,41 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
-import com.bye7.animeexplorer.ui.theme.viewmodel.AnimeViewModel
-import com.bye7.animeexplorer.ui.theme.viewmodel.AnimeViewModelFactory
-import com.bye7.animeexplorer.ui.theme.viewmodel.SettingsViewModel
-import com.bye7.animeexplorer.ui.theme.viewmodel.SettingsViewModelFactory
+import coil.request.ImageRequest
+import com.bye7.animeexplorer.R
+import com.bye7.animeexplorer.ui.theme.viewmodel.*
 
-@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Modifier.pressScale(
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    pressedScale: Float = 0.2f
+): Modifier {
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) pressedScale else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy)
+    )
+    return this
+        .graphicsLayer { scaleX = scale; scaleY = scale }
+        .clickable(interactionSource = interactionSource, indication = null) {}
+}
+
+@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavHostController) {
     val context = LocalContext.current
-
     val settingsVm: SettingsViewModel = viewModel(factory = SettingsViewModelFactory(context))
     val settings by settingsVm.uiState.collectAsState()
-
     val animeVm: AnimeViewModel = viewModel(factory = AnimeViewModelFactory(context))
+
     LaunchedEffect(settings.fromFile) {
         animeVm.loadList(fromFile = settings.fromFile)
     }
@@ -39,13 +64,29 @@ fun HomeScreen(navController: NavHostController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Home") },
+                title = { Text(stringResource(R.string.home)) },
                 actions = {
-                    IconButton(onClick = { navController.navigate("settings") }) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                    val settingsSource = remember { MutableInteractionSource() }
+                    IconButton(
+                        onClick = { navController.navigate("settings") },
+                        modifier = Modifier.pressScale(settingsSource),
+                        interactionSource = settingsSource
+                    ) {
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.settings)
+                        )
                     }
-                    IconButton(onClick = { navController.navigate("info") }) {
-                        Icon(Icons.Default.Info, contentDescription = "Info")
+                    val infoSource = remember { MutableInteractionSource() }
+                    IconButton(
+                        onClick = { navController.navigate("info") },
+                        modifier = Modifier.pressScale(infoSource),
+                        interactionSource = infoSource
+                    ) {
+                        Icon(
+                            Icons.Default.Info,
+                            contentDescription = stringResource(R.string.info)
+                        )
                     }
                 }
             )
@@ -57,35 +98,41 @@ fun HomeScreen(navController: NavHostController) {
                 .padding(innerPadding)
         ) {
             items(items) { item ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            navController.navigate(
-                                "detail/${item.mal_id}?fromFile=${settings.fromFile}"
-                            )
-                        }
-                        .padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                var visible by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) { visible = true }
+                AnimatedVisibility(
+                    visible = visible,
+                    enter = fadeIn(animationSpec = tween(1000))
                 ) {
-                    AsyncImage(
-                        model = item.images.jpg.image_url,
-                        contentDescription = item.title,
-                        modifier = Modifier.size(64.dp)
-                    )
-                    Column(
+                    Row(
                         Modifier
-                            .weight(1f)
-                            .padding(start = 8.dp)
+                            .fillMaxWidth()
+                            .clickable { navController.navigate("detail/${item.mal_id}") }
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(item.title, style = MaterialTheme.typography.titleMedium)
-                        item.synopsis?.let { full ->
-                            Text(
-                                text = full,
-                                style = MaterialTheme.typography.bodySmall,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                        AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(item.images.jpg.image_url)
+                                .crossfade(1000)
+                                .build(),
+                            contentDescription = item.title,
+                            modifier = Modifier.size(64.dp)
+                        )
+                        Column(
+                            Modifier
+                                .weight(1f)
+                                .padding(start = 8.dp)
+                        ) {
+                            Text(item.title, style = MaterialTheme.typography.titleMedium)
+                            item.synopsis?.let { full ->
+                                Text(
+                                    full,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                 }
