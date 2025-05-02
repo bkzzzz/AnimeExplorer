@@ -61,6 +61,7 @@ dependencies {
     implementation ("androidx.compose.material:material-icons-extended:1.7.8")
     implementation ("androidx.compose.ui:ui-tooling-preview:1.6.0")
     implementation("androidx.compose.material3:material3:1.3.2")
+
     implementation(libs.androidx.junit.ktx)
     implementation(libs.junit.junit)
     androidTestImplementation ("androidx.test.ext:junit:1.1.5")

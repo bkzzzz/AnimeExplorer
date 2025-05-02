@@ -24,7 +24,6 @@ fun SettingsScreen(navController: NavHostController) {
     val context = LocalContext.current
     val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModelFactory(context))
     val state by viewModel.uiState.collectAsState()
-    var dropdownExpanded by remember { mutableStateOf(false) }
     var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -49,7 +48,10 @@ fun SettingsScreen(navController: NavHostController) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dark Theme")
                 Spacer(Modifier.weight(1f))
-                Switch(checked = state.darkTheme, onCheckedChange = viewModel::setDarkTheme)
+                Switch(
+                    checked = state.darkTheme,
+                    onCheckedChange = viewModel::setDarkTheme
+                )
             }
 
             Text("Font Size")
@@ -63,41 +65,13 @@ fun SettingsScreen(navController: NavHostController) {
                 }
             }
 
-            ExposedDropdownMenuBox(
-                expanded = dropdownExpanded,
-                onExpandedChange = { dropdownExpanded = !dropdownExpanded }
-            ) {
-                TextField(
-                    value = state.fontSize,
-                    onValueChange = {},
-                    readOnly = true,
-                    label = { Text("Font Size Picker") },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded)
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ExposedDropdownMenuDefaults.textFieldColors()
-                )
-                ExposedDropdownMenu(
-                    expanded = dropdownExpanded,
-                    onDismissRequest = { dropdownExpanded = false }
-                ) {
-                    listOf("Small", "Medium", "Large").forEach { option ->
-                        DropdownMenuItem(
-                            text = { Text(option) },
-                            onClick = {
-                                viewModel.setFontSize(option)
-                                dropdownExpanded = false
-                            }
-                        )
-                    }
-                }
-            }
-
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("From File")
                 Spacer(Modifier.weight(1f))
-                Switch(checked = state.fromFile, onCheckedChange = viewModel::setFromFile)
+                Switch(
+                    checked = state.fromFile,
+                    onCheckedChange = viewModel::setFromFile
+                )
             }
 
             Button(
@@ -117,7 +91,12 @@ fun SettingsScreen(navController: NavHostController) {
                             viewModel.setDarkTheme(!state.darkTheme)
                             showDialog = false
                         }) {
-                            Text(if (state.darkTheme) "Disable Dark Theme" else "Enable Dark Theme")
+                            Text(
+                                if (state.darkTheme)
+                                    "Disable Dark Theme"
+                                else
+                                    "Enable Dark Theme"
+                            )
                         }
                     },
                     dismissButton = {
@@ -125,7 +104,12 @@ fun SettingsScreen(navController: NavHostController) {
                             viewModel.setFromFile(!state.fromFile)
                             showDialog = false
                         }) {
-                            Text(if (state.fromFile) "Disable From File" else "Enable From File")
+                            Text(
+                                if (state.fromFile)
+                                    "Disable From File"
+                                else
+                                    "Enable From File"
+                            )
                         }
                     }
                 )

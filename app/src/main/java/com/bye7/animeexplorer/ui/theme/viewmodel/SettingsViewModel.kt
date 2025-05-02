@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bye7.animeexplorer.data.SettingsManager
 import com.bye7.animeexplorer.data.SettingsState
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -14,9 +14,17 @@ class SettingsViewModel(context: Context) : ViewModel() {
     private val mgr = SettingsManager(context)
 
     val uiState: StateFlow<SettingsState> = mgr.settingsFlow
-        .stateIn(viewModelScope, SharingStarted.Lazily, SettingsState(false, "Medium", false))
+        .stateIn(viewModelScope, SharingStarted.Eagerly, SettingsState())
 
-    fun setDarkTheme(on: Boolean) = viewModelScope.launch { mgr.setDarkTheme(on) }
-    fun setFontSize(size: String) = viewModelScope.launch { mgr.setFontSize(size) }
-    fun setFromFile(useFile: Boolean) = viewModelScope.launch { mgr.setFromFile(useFile) }
+    fun setDarkTheme(on: Boolean) = viewModelScope.launch {
+        mgr.setDarkTheme(on)
+    }
+
+    fun setFontSize(size: String) = viewModelScope.launch {
+        mgr.setFontSize(size)
+    }
+
+    fun setFromFile(on: Boolean) = viewModelScope.launch {
+        mgr.setFromFile(on)
+    }
 }
