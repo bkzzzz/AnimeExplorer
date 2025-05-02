@@ -1,5 +1,5 @@
 package com.bye7.animeexplorer.ui.theme.screens
-
+//animation included
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
